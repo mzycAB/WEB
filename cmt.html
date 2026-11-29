@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crab Mzyc Transit — MTR 屏蔽门与站台装饰模组</title>
+<meta name="description" content="Crab Mzyc Transit 是面向 Minecraft Transit Railway 的站台装饰模组：高站台屏蔽门、四种可焊接的屏蔽玻璃、吊板线路图与终点站牌、手动司机门、双格 PIDS 显示屏、六种站名墙与香港站台方块。提供 Forge 1.20.1（MTR 3 / MTR 4）与 Fabric 1.20.4（MTR 4）三个版本。">
+<!-- 换过图标后，把 ?v= 的数字 +1，否则浏览器标签页会一直用缓存的旧图标 -->
+<link rel="icon" type="image/png" sizes="128x128" href="assets/cmt-icon.png?v=1">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- ===== SEO：规范地址 + 社交分享卡片 ===== -->
+<link rel="canonical" href="https://mzyc.pages.dev/cmt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crab Mzyc Transit">
+<meta property="og:title" content="Crab Mzyc Transit — MTR 屏蔽门与站台装饰模组">
+<meta property="og:description" content="面向 MTR 的站台装饰模组：屏蔽门、屏蔽玻璃、吊板线路图、司机门、PIDS 显示屏、站名墙与站台方块。Forge 1.20.1（MTR 3 / MTR 4）与 Fabric 1.20.4（MTR 4）三版可选。">
+<meta property="og:url" content="https://mzyc.pages.dev/cmt.html">
+<meta property="og:image" content="https://mzyc.pages.dev/assets/cmt-icon.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crab Mzyc Transit — MTR 屏蔽门与站台装饰模组">
+<meta name="twitter:description" content="面向 MTR 的站台装饰模组，Forge 1.20.1（MTR 3 / MTR 4）与 Fabric 1.20.4（MTR 4）三版可选。">
+<meta name="twitter:image" content="https://mzyc.pages.dev/assets/cmt-icon.png">
+
+<!-- ===== SEO：结构化数据（JSON-LD）===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mzyc.pages.dev/#website",
+      "url": "https://mzyc.pages.dev/",
+      "name": "mzycAB 的作品",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mzyc.pages.dev/cmt.html#mod",
+      "name": "Crab Mzyc Transit",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "面向 Minecraft Transit Railway 的站台装饰模组：高站台屏蔽门、四种屏蔽玻璃与转角、吊板线路图与终点站牌、手动司机门、双格 PIDS 显示屏、六种站名墙与香港站台方块。",
+      "url": "https://mzyc.pages.dev/cmt.html",
+      "image": "https://mzyc.pages.dev/assets/cmt-icon.png",
+      "author": { "@type": "Person", "name": "mzycAB", "url": "https://github.com/mzycAB" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ===================== 顶部导航 ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-logo"><img src="assets/cmt-icon.png" alt="Crab Mzyc Transit 图标"></span>
+      <span class="brand-text">
+        <span class="brand-name">Crab Mzyc Transit</span>
+        <span class="brand-sub">MTR Platform Kit</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#community">视频与社区</a>
+      <a href="#download">下载</a>
+      <a href="index.html">其他项目</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn-dl more" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        <span>其他项目</span>
+      </a>
+      <a class="btn-dl github" href="https://github.com/mzycAB/Crab-Mzyc-Transit" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn-dl curse" href="#" data-toast="CurseForge 页面尚未上线">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.3 6.5 3.2L12 10.8 5.5 7.5 12 4.3ZM5 9.3l6 3v6.4l-6-3V9.3Zm8 9.4v-6.4l6-3v6.4l-6 3Z"/></svg>
+        <span>CurseForge</span>
+      </a>
+      <a class="btn-dl modrinth" href="#" data-toast="Modrinth 页面尚未上线">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15.5V9l4 4 4-4v6.5"/></svg>
+        <span>Modrinth</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-title-row reveal">
+          <span class="hero-logo"><img src="assets/cmt-icon.png" alt="Crab Mzyc Transit 模组图标"></span>
+          <h1>Crab Mzyc Transit</h1>
+        </div>
+        <p class="hero-lead reveal d1">
+          面向 <strong>Minecraft Transit Railway</strong> 的站台装饰模组：2×2 门扇的
+          <strong>高站台屏蔽门</strong>、可用刷子焊成整排的<strong>四种屏蔽玻璃</strong>与转角、
+          按线路数据自动烘焙的<strong>吊板线路图 / 换乘信息 / 终点站牌</strong>、手动<strong>司机门</strong>、
+          双格 <strong>PIDS 显示屏</strong>、六种<strong>站名墙</strong>与香港<strong>站台方块</strong>。
+          石斧右键即可打开站名与 PIDS 的设定界面。
+        </p>
+
+        <div class="hero-badges reveal d3">
+          <span class="chip c-blue"><i class="dot"></i>Forge 1.20.1 · MTR 3</span>
+          <span class="chip c-cyan"><i class="dot"></i>Forge 1.20.1 · MTR 4</span>
+          <span class="chip c-green"><i class="dot"></i>Fabric 1.20.4 · MTR 4</span>
+          <span class="chip c-amber"><i class="dot"></i>三个版本功能一致</span>
+          <span class="chip c-violet"><i class="dot"></i>石斧可视化设定</span>
+        </div>
+
+        <div class="hero-cta reveal d4">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+            立即下载
+          </a>
+          <a class="btn btn-ghost" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+            其他项目
+          </a>
+        </div>
+      </div>
+
+      <!-- 与 mbm.html 同一套版式：右侧纯色方框 -->
+      <div class="stage reveal d2" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 视频与社区 ===================== -->
+<section id="community" class="community-band">
+  <div class="wrap">
+    <div class="community reveal d1">
+      <div class="cm-head">
+        <span class="eyebrow amber">视频与社区</span>
+        <h3>视频演示与交流渠道</h3>
+        <p>效果演示与更新进度在以下渠道发布；问题反馈与素材交流可通过 QQ 联系。</p>
+      </div>
+
+      <div class="cm-grid three">
+
+        <a class="cm-card" href="https://www.douyin.com/user/self?from_tab_name=main&amp;modal_id=7713473515417522067&amp;showTab=like" target="_blank" rel="noopener">
+          <span class="cm-ic dy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.6a3.6 3.6 0 1 1-3.4-3.6"/><path d="M14 5.4a5.6 5.6 0 0 0 4.6 3.7"/></svg></span>
+          <h4>抖音视频</h4>
+          <p>短视频演示，数分钟即可了解屏蔽门、站名牌与乘客信息显示屏的主要效果。</p>
+          <span class="cm-go">在抖音观看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="cm-card" href="https://www.bilibili.com/video/BV1XJ1jzYEw8/" target="_blank" rel="noopener">
+          <span class="cm-ic bili"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M7.6 2.6 10.6 5M16.4 2.6 13.4 5"/><path d="M10.4 9.8v4.4l4-2.2-4-2.2Z" fill="currentColor"/></svg></span>
+          <h4>B 站视频</h4>
+          <p>完整的效果演示，涵盖屏蔽门开合、屏蔽玻璃焊接与吊板导向标识。</p>
+          <span class="cm-go">在 B 站观看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <div class="cm-card qq">
+          <span class="cm-ic qq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5S16.4 19 12 19c-.9 0-1.7-.1-2.5-.3L5 21l1.2-3.4C4.9 16.3 4 14 4 11.5Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg></span>
+          <h4>QQ 联系</h4>
+          <p>问题反馈、素材交流与整合包咨询。</p>
+          <div class="qq-line">
+            <span class="qq-label">QQ</span>
+            <span class="qq-no">1134999279</span>
+            <button class="cm-copy" type="button" data-copy-text="1134999279" aria-label="复制 QQ 号"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          </div>
+          <button class="cm-pill" type="button" data-copy-text="1134999279" data-toast="QQ 号已复制：1134999279">复制 QQ 号</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 下载 ===================== -->
+<section id="download" class="soft-bg">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow blue">下载</span>
+      <h2>下载 Crab Mzyc Transit</h2>
+      <p>三个包的功能完全相同，按你的<strong>加载器</strong>与 <strong>MTR 版本</strong>选一个即可；下方三个按钮均前往发布页，在页面内按文件名选择对应版本。</p>
+    </div>
+
+    <div class="dl-grid dl-3">
+
+      <article class="dl-card reveal">
+        <div class="dl-head">
+          <span class="dl-ic ic i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6V3Z"/><path d="M9 3v5h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+          <div>
+            <div class="dl-title">Forge 版 · MTR 3</div>
+            <div class="dl-plat">.jar · Minecraft 1.20.1 + Forge 47.x + MTR 3.2.2</div>
+          </div>
+        </div>
+        <p class="dl-desc">给还在用 MTR 3 的整合包使用。屏蔽门、屏蔽玻璃、吊板线路图、司机门、PIDS、站名墙与站台方块，与 MTR 4 版逐项一致。</p>
+        <a class="dl-btn" href="https://github.com/mzycAB/Crab-Mzyc-Transit/releases/tag/1.0.1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+          下载 Forge 版（MTR 3）
+        </a>
+      </article>
+
+      <article class="dl-card reveal d1">
+        <div class="dl-head">
+          <span class="dl-ic ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.6"/><path d="M12 3v18"/><path d="M7 20h10"/></svg></span>
+          <div>
+            <div class="dl-title">Forge 版 · MTR 4</div>
+            <div class="dl-plat">.jar · Minecraft 1.20.1 + Forge 47.x + MTR 4.0.5</div>
+          </div>
+        </div>
+        <p class="dl-desc">Forge 1.20.1 上的 MTR 4 版本，功能最全的一支：包含四种屏蔽玻璃与转角、终点站牌、PIDS 时间样式同步。</p>
+        <a class="dl-btn" href="https://github.com/mzycAB/Crab-Mzyc-Transit/releases/tag/1.0.1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+          下载 Forge 版（MTR 4）
+        </a>
+      </article>
+
+      <article class="dl-card reveal d2">
+        <div class="dl-head">
+          <span class="dl-ic ic i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>
+          <div>
+            <div class="dl-title">Fabric 版 · MTR 4</div>
+            <div class="dl-plat">.jar · Minecraft 1.20.4 + Fabric Loader + MTR 4.0.5</div>
+          </div>
+        </div>
+        <p class="dl-desc">1.20.4 上的 Fabric 版本，需要 Fabric API。功能与两个 Forge 版一对一移植，方块注册名与资源完全相同。</p>
+        <a class="dl-btn" href="https://github.com/mzycAB/Crab-Mzyc-Transit/releases/tag/1.0.1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+          下载 Fabric 版
+        </a>
+      </article>
+
+    </div>
+
+    <div class="reveal d1" style="margin-top:30px;">
+      <div class="note-box">
+        <strong>安装说明</strong>
+        <ul class="install-list" style="margin-top:10px;">
+          <li>三个包<strong>功能完全相同</strong>，只按「加载器 + MTR 版本」选一个装，<strong>不要同时装两个</strong>（方块注册名相同，会冲突）。</li>
+          <li><strong>Forge 版</strong>：需要 Forge 47.x；MTR 3 请搭配 MTR 3.2.2，MTR 4 请搭配 MTR 4.0.5。</li>
+          <li><strong>Fabric 版</strong>：需要 Fabric Loader ≥ 0.15.11、<strong>Fabric API</strong> 与 MTR 4.0.5（Minecraft 1.20.4）。</li>
+          <li>把 jar 放进 <code>mods</code> 文件夹。模组含方块与网络同步，<strong>联机时服务端也要装同一个版本</strong>。</li>
+          <li>进游戏后在创造模式标签页「<strong>螃蟹的运输-南昌地铁</strong>」里取物品；手持<strong>石斧右键</strong>站名墙或 PIDS 可打开设定界面。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/cmt-icon.png" alt="Crab Mzyc Transit">
+      <span>Crab Mzyc Transit</span>
+    </div>
+    <div class="foot-meta">by mzycAB · Forge &amp; Fabric · 面向 Minecraft Transit Railway</div>
+    <div class="foot-links">
+      <a href="index.html">其他项目</a>
+      <a href="mbm.html">mzycBetterMTR</a>
+      <a href="frphi.html">FRPHI</a>
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

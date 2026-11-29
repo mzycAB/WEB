@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mzycBetterMTR — MTR 声音与体验增强模组</title>
+<meta name="description" content="mzycBetterMTR 是一个支持 Fabric 与 Forge 的 MTR 增强包。扶梯、直梯、屏蔽门、闸机与列车的提示音、音量、播报和素材均可自定义，并提供石斧可视化界面与三套港铁预设。">
+<!-- 换过图标后，把 ?v= 的数字 +1，否则浏览器标签页会一直用缓存的旧图标 -->
+<link rel="icon" type="image/png" sizes="128x128" href="assets/icon.png?v=2">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- ===== SEO：规范地址 + 社交分享卡片 ===== -->
+<link rel="canonical" href="https://mzyc.pages.dev/mbm.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mzycBetterMTR">
+<meta property="og:title" content="mzycBetterMTR — MTR 声音与体验增强模组">
+<meta property="og:description" content="mzycBetterMTR 是一个支持 Fabric 与 Forge 的 MTR 增强包。扶梯、直梯、屏蔽门、闸机与列车的提示音、音量、播报和素材均可自定义，并提供石斧可视化界面与三套港铁预设。">
+<meta property="og:url" content="https://mzyc.pages.dev/mbm.html">
+<meta property="og:image" content="https://mzyc.pages.dev/assets/icon.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mzycBetterMTR — MTR 声音与体验增强模组">
+<meta name="twitter:description" content="支持 Fabric 与 Forge 的 MTR 增强包，音效、音量、播报与素材均可自定义。">
+<meta name="twitter:image" content="https://mzyc.pages.dev/assets/icon.png">
+
+<!-- ===== SEO：结构化数据（JSON-LD）===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mzyc.pages.dev/#website",
+      "url": "https://mzyc.pages.dev/",
+      "name": "mzycBetterMTR",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mzyc.pages.dev/mbm.html#mod",
+      "name": "mzycBetterMTR",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "支持 Fabric 与 Forge 的 MTR 增强包。扶梯、直梯、屏蔽门、闸机与列车的提示音、音量、播报和素材均可自定义，并提供石斧可视化界面与三套港铁预设。",
+      "url": "https://mzyc.pages.dev/mbm.html",
+      "image": "https://mzyc.pages.dev/assets/icon.png",
+      "author": { "@type": "Person", "name": "mzycAB", "url": "https://github.com/mzycAB" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ===================== 顶部导航 ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-logo"><img src="assets/icon.png" alt="mzycBetterMTR 图标"></span>
+      <span class="brand-text">
+        <span class="brand-name">mzycBetterMTR</span>
+        <span class="brand-sub">MTR Sound &amp; Experience</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#features">功能</a>
+      <a href="#smoothEsc">平滑扶梯</a>
+      <a href="#viewTilt">视角倾斜</a>
+      <a href="#metroMap">地铁图</a>
+      <a href="#sound">音效设置</a>
+      <a href="#commands">指令大全</a>
+      <a href="#axe">石斧界面</a>
+      <a href="#presets">港铁预设</a>
+      <a href="#download">下载</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn-dl more" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        <span>其他项目</span>
+      </a>
+      <a class="btn-dl github" href="https://github.com/mzycAB/mzycBetterMTR" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn-dl curse" href="https://www.curseforge.com/minecraft/mc-mods/mzycbettermtr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.3 6.5 3.2L12 10.8 5.5 7.5 12 4.3ZM5 9.3l6 3v6.4l-6-3V9.3Zm8 9.4v-6.4l6-3v6.4l-6 3Z"/></svg>
+        <span>CurseForge</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-title-row reveal">
+          <span class="hero-logo"><img src="assets/icon.png" alt="mzycBetterMTR 模组图标"></span>
+          <h1>mzyc<span class="accent">Better</span>MTR</h1>
+        </div>
+        <p class="hero-lead reveal d1">
+          这是一个为 <strong>MTR 模组</strong>开发的增强包。扶梯、直梯、屏蔽门、闸机与列车的
+          声音、音量、播报和素材均可单独设置：使用<strong>石斧右键</strong>打开设置界面，
+          或直接输入指令完成修改。同时改进了原版扶梯的运行效果。
+        </p>
+
+        <div class="type-line reveal d2" aria-live="polite">
+          <span class="prompt">/</span><span id="typeText">MBM help            // 打开预设选择界面</span><span class="type-cursor"></span>
+        </div>
+
+        <div class="hero-badges reveal d3">
+          <span class="chip c-blue"><i class="dot"></i>Fabric 1.20.1/1.20.4/1.21.1</span>
+          <span class="chip c-amber"><i class="dot"></i>Forge 1.18.2/1.20.1</span>
+          <span class="chip c-cyan"><i class="dot"></i>支持 MTR 3 &amp; MTR 4</span>
+          <span class="chip c-violet"><i class="dot"></i>17 类可自定义音频</span>
+          <span class="chip c-green"><i class="dot"></i>三套港铁预设</span>
+          <span class="chip c-rose"><i class="dot"></i>客户端 / 服务端均可运行</span>
+        </div>
+
+        <div class="hero-cta reveal d4">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+            立即下载
+          </a>
+          <a class="btn btn-ghost" href="#features">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            查看功能
+          </a>
+        </div>
+      </div>
+
+      <!-- 动画舞台 -->
+      <div class="stage reveal d2" aria-hidden="true"></div>
+      </div>
+  </div>
+</section>
+
+<!-- ===================== 视频与社区 ===================== -->
+<section id="community" class="community-band">
+  <div class="wrap">
+  <div class="community reveal d1">
+        <div class="cm-head">
+          <span class="eyebrow amber">视频与社区</span>
+          <h3>视频演示与补丁获取</h3>
+          <p>效果演示、更新进度与补丁文件均在以下渠道发布；补丁包亦可直接在本页下载。</p>
+        </div>
+
+        <div class="cm-grid">
+
+          <a class="cm-card" href="https://www.douyin.com/user/self?from_tab_name=main&amp;modal_id=7694284474846137642" target="_blank" rel="noopener">
+            <span class="cm-ic dy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.6a3.6 3.6 0 1 1-3.4-3.6"/><path d="M14 5.4a5.6 5.6 0 0 0 4.6 3.7"/></svg></span>
+            <h4>抖音视频</h4>
+            <p>短视频演示，数分钟即可了解主要功能。</p>
+            <span class="cm-go">在抖音观看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="cm-card" href="https://www.bilibili.com/video/BV18PH96dEgk/?spm_id_from=333.1387.list.card_archive.click" target="_blank" rel="noopener">
+            <span class="cm-ic bili"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M7.6 2.6 10.6 5M16.4 2.6 13.4 5"/><path d="M10.4 9.8v4.4l4-2.2-4-2.2Z" fill="currentColor"/></svg></span>
+            <h4>B 站视频</h4>
+            <p>完整的效果演示，涵盖扶梯至屏蔽门的各项功能。</p>
+            <span class="cm-go">在 B 站观看 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <div class="cm-card qq">
+            <span class="cm-ic qq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5S16.4 19 12 19c-.9 0-1.7-.1-2.5-.3L5 21l1.2-3.4C4.9 16.3 4 14 4 11.5Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg></span>
+            <h4>QQ 群</h4>
+            <p>补丁文件、更新进度与素材分享均在群内。</p>
+            <div class="qq-line">
+              <span class="qq-label">群号</span>
+              <span class="qq-no">1103011743</span>
+              <button class="cm-copy" type="button" data-copy-text="1103011743" aria-label="复制 QQ 群号"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <button class="cm-pill" type="button" data-copy-text="1103011743" data-toast="群号已复制：1103011743">获取补丁（进入 QQ 群）</button>
+          </div>
+
+          <div class="cm-card patch">
+            <span class="cm-ic patch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8.4 9.6 12 13.2l3.6-3.6"/><path d="M4 15.5v2.2a2.3 2.3 0 0 0 2.3 2.3h11.4a2.3 2.3 0 0 0 2.3-2.3v-2.2"/></svg></span>
+            <h4>补丁包</h4>
+            <p>含直梯上/下行提示音、开关门音效与直梯背景音乐，共 6 个 OGG 文件。放到存档的 <code>MBM_Repair</code> 目录即可加载。</p>
+            <div class="qq-line">
+              <span class="qq-label">文件</span>
+              <span class="qq-no patch-name">Repair.zip</span>
+              <span class="patch-size">355 KB</span>
+            </div>
+            <a class="cm-pill" href="downloads/Repair.zip" download="Repair.zip">下载补丁包</a>
+          </div>
+
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ===================== 功能 ===================== -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow blue">功能总览</span>
+      <h2>轻松修改设施声音</h2>
+      <p>从扶梯的运行底噪到闸机的进站提示音，每一处均可单独更换素材、调整音量与作用范围。以下按设施分类列出，可使用标签切换查看。</p>
+    </div>
+
+    <div class="tabs reveal" id="featureTabs">
+      <button class="tab active" data-cat="all">全部</button>
+      <button class="tab" data-cat="esc">扶梯</button>
+      <button class="tab" data-cat="lift">直梯</button>
+      <button class="tab" data-cat="psd">屏蔽门 / 播报</button>
+      <button class="tab" data-cat="zhaji">闸机</button>
+      <button class="tab" data-cat="train">列车与画面</button>
+      <button class="tab" data-cat="tool">素材与工具</button>
+    </div>
+
+    <div class="feature-grid" id="featureGrid">
+
+      <!-- 扶梯 -->
+      <article class="fcard" data-cat="esc">
+        <div class="ic i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h5l6-9h5"/><path d="M4 14h4l6-9h6"/></svg></div>
+        <h3>扶梯速度与阶梯动画</h3>
+        <p>扶梯的运行速度与阶梯动画速度均可修改，两者可一键对齐。使用石斧右键扶梯下端即可打开输入界面。</p>
+        <div class="tags"><span class="tag">/futispeed</span><span class="tag">/jietispeed</span></div>
+      </article>
+
+      <article class="fcard" data-cat="esc">
+        <div class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+        <h3>扶梯自定义音乐</h3>
+        <p>将 OGG 文件放入 <code>MBM_Audio/futi/music</code>，导入后即可设为单条或全部扶梯的运行底噪。</p>
+        <div class="tags"><span class="tag cyan">/futimusic</span><span class="tag cyan">/futiloud</span><span class="tag cyan">/futiround</span></div>
+      </article>
+
+      <article class="fcard" data-cat="esc">
+        <div class="ic i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6"/><path d="M5 9a7 7 0 0 1 14 0"/><path d="M8.5 9a3.5 3.5 0 0 1 7 0"/><path d="M12 9v12"/><path d="M9 21h6"/></svg></div>
+        <h3>无障碍提示音（视障提示）</h3>
+        <p>与港铁一致，在扶梯进出两端播放提示音。开关、音量、淡入淡出范围、响铃速率（每秒次数）与所用声音五项均独立可调。</p>
+        <div class="tags"><span class="tag amber">/futihelp</span><span class="tag amber">/futihelpspeed</span><span class="tag amber">/futihelpmusic</span><span class="tag amber">/futihelpround</span></div>
+      </article>
+
+      <!-- 直梯 -->
+      <article class="fcard" data-cat="lift">
+        <div class="ic i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18"/><path d="m8.5 8 1.5-1.5L11.5 8M15.5 16 14 17.5 12.5 16"/></svg></div>
+        <h3>直梯开关门提示音</h3>
+        <p>直梯开门与关门提示音可替换为自定义素材。上楼、下楼、开门、关门四项各自拥有独立的开关、素材与音量。</p>
+        <div class="tags"><span class="tag violet">/lifthelp</span><span class="tag violet">/lifthelploud</span><span class="tag violet">/lifthelpround</span></div>
+      </article>
+
+      <article class="fcard" data-cat="lift">
+        <div class="ic i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16"/><circle cx="12" cy="8" r="1.4"/><path d="M9 16h6"/></svg></div>
+        <h3>直梯空闲自动关门</h3>
+        <p>修复 MTR 3 的已知问题：直梯停靠某层、门完全打开后长时间不关闭。安装本模组后，空闲直梯的门会自动关闭。</p>
+        <div class="tags"><span class="tag violet">自动生效</span></div>
+      </article>
+
+      <!-- 屏蔽门 / 播报 -->
+      <article class="fcard" data-cat="psd">
+        <div class="ic i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M7 9h2M15 9h2"/></svg></div>
+        <h3>屏蔽门 / 半高门开关门音效</h3>
+        <p>站台幕门（PSD / APG）的开关门声音可替换。设有一个总开关与开门、关门两个子开关，各自可单独指定素材与音量。</p>
+        <div class="tags"><span class="tag">/pbmmusic</span><span class="tag">/pbmloud</span><span class="tag">/pbmround</span></div>
+      </article>
+
+      <article class="fcard" data-cat="psd">
+        <div class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
+        <h3>到站播报 &amp; 进站报站</h3>
+        <p>列车到站后播放自定义语音，也可在最近一班车到站前指定秒数提前播放。两段声音各自拥有独立的素材、音量与播放范围。</p>
+        <div class="tags"><span class="tag cyan">/pbmmidium</span><span class="tag cyan">/pbmarrive</span><span class="tag cyan">/pbmclosewait</span></div>
+      </article>
+
+      <article class="fcard" data-cat="psd">
+        <div class="ic i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+        <h3>讲述人（文字转语音报站）</h3>
+        <p>调用系统语音合成，直接朗读站名。支持上海与香港两种播报风格，词条可自行定义。</p>
+        <div class="tags"><span class="tag green">/pbmnarrate</span><span class="tag green">/jsr</span></div>
+      </article>
+
+      <article class="fcard" data-cat="psd">
+        <div class="ic i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>关门后等待 X 秒发车</h3>
+        <p>直接调整列车时刻：门完全关闭后再等待 X 秒发车；填写负数则提前发车（车门可能尚未关闭）。使用石斧右键屏蔽门即可设置。</p>
+        <div class="tags"><span class="tag amber">界面设置</span></div>
+      </article>
+
+      <!-- 闸机 -->
+      <article class="fcard" data-cat="zhaji">
+        <div class="ic i-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="5" height="14" rx="1.5"/><rect x="16" y="6" width="5" height="14" rx="1.5"/><path d="M10 12h4m0 0-1.5-1.5M14 12l-1.5 1.5"/></svg></div>
+        <h3>闸机进 / 出站提示音</h3>
+        <p>进站闸机与出站闸机各自配置一段声音，音量分别设置。使用石斧右键闸机可打开界面，或通过一条指令完成。</p>
+        <div class="tags"><span class="tag rose">/zhaji</span><span class="tag rose">/zhajiloud</span></div>
+      </article>
+
+      <!-- 列车与画面 -->
+      <article class="fcard" data-cat="train">
+        <div class="ic i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 12h14"/><circle cx="9" cy="20" r="1.6"/><circle cx="15" cy="20" r="1.6"/></svg></div>
+        <h3>列车运行音效</h3>
+        <p>针对侧线铁轨的列车音效，包含运行、转弯、道岔、进站、出站五种，每条侧线一份设置。使用石斧右键侧线轨道节点打开。</p>
+        <div class="tags"><span class="tag">界面设置</span><span class="tag">1 条侧线 = 1 份</span></div>
+      </article>
+
+      <article class="fcard" data-cat="train">
+        <div class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 4-4 4 4-4 4-4-4Z"/><path d="M13 12h8"/></svg></div>
+        <h3>视角随列车倾斜</h3>
+        <p>列车上下坡时，3D 画面会随车体一同倾斜，乘车过程中的画面更接近实际。十字准星、物品栏等界面不会随之转动。</p>
+        <div class="tags"><span class="tag cyan">/mtrqx on|off</span></div>
+      </article>
+
+      <!-- 素材与工具 -->
+      <article class="fcard" data-cat="tool">
+        <div class="ic i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></div>
+        <h3>地图图片方块</h3>
+        <p>内置 12 种图片方块（立体贴图 4 个、1px 薄片 8 个），可将任意图片铺设为地铁线路图或地图展示墙，纹理可在游戏内一键更新。</p>
+        <div class="tags"><span class="tag amber">/MBM picture</span></div>
+      </article>
+
+      <article class="fcard" data-cat="tool">
+        <div class="ic i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>
+        <h3>站名本名 / 别名</h3>
+        <p>在站名中使用 <code>%</code> 分隔本名与别名，例如 <code>香港|HongKong%市区|CityCenter</code>。游戏中统一显示本名，屏蔽门玻璃上的「往 X」方向箭头使用别名。</p>
+        <div class="tags"><span class="tag green">% 分隔符</span></div>
+      </article>
+
+      <article class="fcard" data-cat="tool">
+        <div class="ic i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>扶梯贴图变黑修复</h3>
+        <p>修复 MTR 的已知问题：扶梯紧贴完整方块时贴图会变为纯黑。本模组会自动修复，无需再拆除相邻方块。</p>
+        <div class="tags"><span class="tag">自动生效</span></div>
+      </article>
+
+      <article class="fcard" data-cat="tool">
+        <div class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M12 12v9M3 7.5l9 4.5 9-4.5"/></svg></div>
+        <h3>渲染引擎与兼容模式</h3>
+        <p>扶梯阶梯可使用本模组的优化引擎渲染，遇到冲突时可一键切换回 MTR 原版渲染；遮挡剔除为独立开关。</p>
+        <div class="tags"><span class="tag cyan">/mtrxr on|off</span><span class="tag cyan">/mtrxr occ</span></div>
+      </article>
+
+      <article class="fcard" data-cat="tool">
+        <div class="ic i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l5 5-5 5H3z"/><path d="M7 12h6"/></svg></div>
+        <h3>素材一键导入 / 清空</h3>
+        <p>可将整个 <code>MBM_Audio</code> 文件夹批量导入存档，或一键清空已导入的音频（文件夹内的 OGG 文件原样保留）。</p>
+        <div class="tags"><span class="tag violet">/MBM music in</span><span class="tag violet">/MBM music delete</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 三处体验改进 ===================== -->
+<section id="better">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow green">其他改进</span>
+      <h2>除声音自定义外的三项改进</h2>
+      <p>无需输入指令，也无需进入设置。安装模组后进入游戏即可直接使用以下三项改进。</p>
+    </div>
+
+    <div class="intro-rows">
+
+      <!-- 平滑扶梯 -->
+      <article class="intro-row reveal" id="smoothEsc">
+        <div class="intro-copy">
+          <span class="ic i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h5l6-9h5"/><path d="M4 14h4l6-9h6"/></svg></span>
+          <h3>扶梯更平滑</h3>
+          <p>原版扶梯的起步与停止较为突然，阶梯逐格跳动。安装本模组后，扶梯起步会逐渐加速、到站会逐渐减速，整条扶梯的运行更为连贯。</p>
+          <div class="tags">
+            <span class="tag green">安装后生效</span>
+            <span class="tag">速度与阶梯分别可调</span>
+          </div>
+        </div>
+        <div class="intro-art"></div>
+      </article>
+
+      <!-- 视角倾斜 -->
+      <article class="intro-row reveal d1" id="viewTilt">
+        <div class="intro-copy">
+          <span class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 4-4 4 4-4 4-4-4Z"/><path d="M13 12h8"/></svg></span>
+          <h3>视角随列车倾斜</h3>
+          <p>列车上下坡时，原版画面始终保持水平。开启该功能后，乘车视角会随车体一同倾斜，过坡与进出隧道时的画面更接近实际乘车感受；准星、物品栏等界面不会随之倾斜，不影响操作。</p>
+          <div class="tags">
+            <span class="tag cyan">/mtrqx on</span>
+            <span class="tag cyan">可随时关闭</span>
+          </div>
+        </div>
+        <div class="intro-art"></div>
+      </article>
+
+      <!-- 地铁图 -->
+      <article class="intro-row reveal d2" id="metroMap">
+        <div class="intro-copy">
+          <span class="ic i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></span>
+          <h3>快速制作地铁图</h3>
+          <p>无需逐格搭建即可在车站内布置线路图。将图片放入文件夹并导入，再用模组自带的图片方块铺设即可。线路图、导览图与宣传板均可直接放入站厅，图片可在游戏内随时更换。</p>
+          <div class="tags">
+            <span class="tag amber">/MBM picture new</span>
+            <span class="tag amber">12 种图片方块</span>
+          </div>
+        </div>
+        <div class="intro-art"></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 音效设置 ===================== -->
+<section id="sound" class="soft-bg">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">常用流程</span>
+      <h2>三步替换为自定义声音</h2>
+      <p>扶梯音乐、直梯提示音、屏蔽门音效与闸机提示音的替换使用同一套流程：放入文件、导入、选用。</p>
+    </div>
+
+    <div class="steps">
+      <div class="step-card reveal">
+        <span class="step-no">1</span>
+        <h4>将 .OGG 文件放入对应文件夹</h4>
+        <p>在存档目录下的 <code>MBM_Audio</code> 中，按分类将音频放入相应子文件夹。分类决定该段声音可用于何处。</p>
+      </div>
+      <div class="step-card reveal d1">
+        <span class="step-no">2</span>
+        <h4>导入到世界音频库</h4>
+        <p>输入 <code>/MBM music in</code> 可一次全部导入，也可在石斧界面中点击音频名单独导入。导入不会更改任何设置。</p>
+      </div>
+      <div class="step-card reveal d2">
+        <span class="step-no">3</span>
+        <h4>选用并调整音量</h4>
+        <p>使用石斧右键目标设施，在右侧列表中点击「选用」，或直接输入指令。音量值 100 为原始音量，最高可设为 10 倍。</p>
+      </div>
+    </div>
+
+    <div class="tree reveal d1">
+<span class="cm"># 存档目录（与 MBM_Audio 同级）</span>
+<span class="dir">MBM_Audio/</span>
+├── <span class="dir">futi/music/</span>   <span class="cm">→ 扶梯运行底噪        /futimusic</span>
+├── <span class="dir">futi/help/</span>    <span class="cm">→ 扶梯无障碍提示音    /futihelpmusic</span>
+├── <span class="dir">lift/up/</span>      <span class="cm">→ 直梯上楼提示音      /lifthelp up</span>
+├── <span class="dir">lift/down/</span>    <span class="cm">→ 直梯下楼提示音      /lifthelp down</span>
+├── <span class="dir">lift/open/</span>    <span class="cm">→ 直梯开门提示音      /lifthelp open</span>
+├── <span class="dir">lift/close/</span>   <span class="cm">→ 直梯关门提示音      /lifthelp close</span>
+├── <span class="dir">pbm/open/</span>     <span class="cm">→ 屏蔽门开门音效      /pbmmusic open</span>
+├── <span class="dir">pbm/close/</span>    <span class="cm">→ 屏蔽门关门音效      /pbmmusic close</span>
+├── <span class="dir">pbm/midium/</span>   <span class="cm">→ 到站播报            /pbmmidium</span>
+├── <span class="dir">pbm/arrive/</span>   <span class="cm">→ 进站报站            /pbmarrive</span>
+├── <span class="dir">zhaji/in/</span>     <span class="cm">→ 进站闸机提示音      /zhaji in</span>
+├── <span class="dir">zhaji/out/</span>    <span class="cm">→ 出站闸机提示音      /zhaji out</span>
+├── <span class="dir">train/run/</span>    <span class="cm">→ 列车运行音效（石斧右键侧线轨道）</span>
+├── <span class="dir">train/round/</span>  <span class="cm">→ 列车转弯音效</span>
+├── <span class="dir">train/switch/</span> <span class="cm">→ 列车道岔音效</span>
+├── <span class="dir">train/in/</span>     <span class="cm">→ 列车进站音效</span>
+└── <span class="dir">train/out/</span>    <span class="cm">→ 列车出站音效</span>
+
+<span class="cm"># 图片目录：</span>
+<span class="dir">MBM_Picture/</span>   <span class="cm">→ 地图图片方块素材      /MBM picture</span>
+<span class="cm"># 补丁目录：</span>
+<span class="dir">MBM_Repair/</span>    <span class="cm">→ 补丁</span>
+    </div>
+
+    <div class="audio-map reveal d2">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>设施 / 场景</th><th>能改什么</th><th>相关指令</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>扶梯 · 运行底噪</strong></td>
+              <td>用哪段声音、音量、可闻范围（水平 / 垂直格数）</td>
+              <td><code>/futimusic</code> <code>/futiloud</code> <code>/futiround</code></td>
+            </tr>
+            <tr>
+              <td><strong>扶梯 · 无障碍提示音</strong></td>
+              <td>开关、音量、范围、响铃速率、用哪段声音</td>
+              <td><code>/futihelp</code> <code>/futihelploud</code> <code>/futihelpround</code> <code>/futihelpspeed</code> <code>/futihelpmusic</code></td>
+            </tr>
+            <tr>
+              <td><strong>直梯 · 开关门提示音</strong></td>
+              <td>总开关、上楼 / 下楼 / 开门 / 关门四项各自的开关、素材、音量；共用范围</td>
+              <td><code>/lifthelp</code> <code>/lifthelploud</code> <code>/lifthelpround</code></td>
+            </tr>
+            <tr>
+              <td><strong>屏蔽门 · 开关门音效</strong></td>
+              <td>总开关、开门 / 关门子开关、素材、音量、范围、关门提示音强制等待秒数</td>
+              <td><code>/pbmmusic</code> <code>/pbmloud</code> <code>/pbmround</code> <code>/pbmclosewait</code></td>
+            </tr>
+            <tr>
+              <td><strong>屏蔽门 · 播报</strong></td>
+              <td>到站播报 / 进站报站的素材、音量、范围、播放时机</td>
+              <td><code>/pbmmidium</code> <code>/pbmarrive</code> <code>/pbmmidiumloud</code> <code>/pbmarriveloud</code></td>
+            </tr>
+            <tr>
+              <td><strong>闸机</strong></td>
+              <td>进站 / 出站两侧各自的素材与音量</td>
+              <td><code>/zhaji</code> <code>/zhajiloud</code></td>
+            </tr>
+            <tr>
+              <td><strong>列车（侧线）</strong></td>
+              <td>运行 / 转弯 / 道岔 / 进站 / 出站五种音效 + 各自音量</td>
+              <td>石斧右键侧线轨道节点</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-head reveal d1" style="margin-top:44px;margin-bottom:0;">
+      <p style="font-size:14px;color:var(--muted);">
+        <strong>小贴士：</strong>
+        素材名填写 <code>default</code> 表示使用模组内置音效，填写 <code>off</code> / <code>none</code> 表示该项不播放。
+        自定义素材可直接填写文件名（可省略 <code>.ogg</code>）。音量范围统一为 <code>1 ~ 1000</code>，
+        其中 <code>100</code> 为原始音量，<code>1000</code> 为放大 10 倍。
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 指令滚动带 ===================== -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span class="mq">/futispeed</span><span class="mq">/jietispeed</span><span class="mq">/futimusic</span>
+      <span class="mq">/futiloud</span><span class="mq">/futiround</span><span class="mq">/futihelp</span>
+      <span class="mq">/futihelploud</span><span class="mq">/futihelpround</span><span class="mq">/futihelpspeed</span>
+      <span class="mq">/futihelpmusic</span><span class="mq">/lifthelp</span><span class="mq">/lifthelploud</span>
+      <span class="mq">/lifthelpround</span><span class="mq">/pbmmusic</span><span class="mq">/pbmloud</span>
+      <span class="mq">/pbmmusicloud</span><span class="mq">/pbmround</span><span class="mq">/pbmmusicround</span>
+      <span class="mq">/pbmclosewait</span><span class="mq">/pbmmidium</span><span class="mq">/pbmmidiumloud</span>
+      <span class="mq">/pbmmidiumround</span><span class="mq">/pbmarrive</span><span class="mq">/pbmarriveloud</span>
+      <span class="mq">/pbmarriveround</span><span class="mq">/pbmnarrate</span><span class="mq">/zhaji</span>
+      <span class="mq">/zhajiloud</span><span class="mq">/mtrqx</span><span class="mq">/mtrxr</span>
+      <span class="mq">/jsr</span><span class="mq">/MBM music in</span><span class="mq">/MBM picture</span>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span class="mq">/futispeed</span><span class="mq">/jietispeed</span><span class="mq">/futimusic</span>
+      <span class="mq">/futiloud</span><span class="mq">/futiround</span><span class="mq">/futihelp</span>
+      <span class="mq">/futihelploud</span><span class="mq">/futihelpround</span><span class="mq">/futihelpspeed</span>
+      <span class="mq">/futihelpmusic</span><span class="mq">/lifthelp</span><span class="mq">/lifthelploud</span>
+      <span class="mq">/lifthelpround</span><span class="mq">/pbmmusic</span><span class="mq">/pbmloud</span>
+      <span class="mq">/pbmmusicloud</span><span class="mq">/pbmround</span><span class="mq">/pbmmusicround</span>
+      <span class="mq">/pbmclosewait</span><span class="mq">/pbmmidium</span><span class="mq">/pbmmidiumloud</span>
+      <span class="mq">/pbmmidiumround</span><span class="mq">/pbmarrive</span><span class="mq">/pbmarriveloud</span>
+      <span class="mq">/pbmarriveround</span><span class="mq">/pbmnarrate</span><span class="mq">/zhaji</span>
+      <span class="mq">/zhajiloud</span><span class="mq">/mtrqx</span><span class="mq">/mtrxr</span>
+      <span class="mq">/jsr</span><span class="mq">/MBM music in</span><span class="mq">/MBM picture</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 指令大全 ===================== -->
+<section id="commands">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow violet">指令大全</span>
+      <h2>模组全部指令</h2>
+      <p>以下按设施分组列出模组的全部指令。支持搜索，点击右侧图标即可复制。</p>
+    </div>
+
+    <div class="cmd-toolbar reveal">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="cmdSearch" placeholder="搜索指令，例如：闸机 / zhaji / 音量 / pbm">
+      </div>
+      <span class="cmd-count" id="cmdCount"></span>
+    </div>
+
+    <div id="cmdRoot">
+
+      <!-- 扶梯 -->
+      <div class="cmd-group" data-g="扶梯">
+        <div class="cmd-group-head">
+          <span class="gi ic i-blue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h5l6-9h5"/><path d="M4 14h4l6-9h6"/></svg></span>
+          <h3>扶梯</h3>
+          <span class="gn">10 条</span>
+        </div>
+        <div class="cmd-list">
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futispeed">/futispeed <span class="arg">&lt;速度&gt;</span> <span class="opt">[to &lt;新速度&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">全局扶梯运行速度（格 / 秒）。带 <code>to</code> 表示仅当当前值等于该值时修改；<code>-f</code> 表示强制应用于全部扶梯。</p>
+            <div class="cmd-meta"><span class="tag">显示当前值</span><span class="tag">X to Y</span><span class="tag">-f 强制</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/jietispeed">/jietispeed <span class="arg">&lt;速度&gt;</span> <span class="opt">[to &lt;新速度&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">全局扶梯阶梯动画速度。与运行速度互不影响，仅修改阶梯。</p>
+            <div class="cmd-meta"><span class="tag">只改阶梯</span><span class="tag">-f 强制</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futimusic">/futimusic <span class="arg">&lt;名字&gt;</span> <span class="opt">[to &lt;名字&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">设置扶梯运行底噪所用的声音。取值可为 <code>default</code>（内置）、<code>off</code>（不播放）或已导入的 OGG 文件名。</p>
+            <div class="cmd-meta"><span class="tag">futi/music</span><span class="tag">支持 Tab 补全</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futiloud">/futiloud <span class="arg">&lt;音量&gt;</span> <span class="opt">[to &lt;音量&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">扶梯运行底噪音量，<code>1 ~ 1000</code>（100 = 原始，1000 = 10 倍）。</p>
+            <div class="cmd-meta"><span class="tag">1~1000</span><span class="tag">-f 强制</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futiround">/futiround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to &lt;水平&gt; &lt;垂直&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">扶梯运行底噪的淡入淡出范围（格），分水平 xz 与垂直 y 两个维度，各 <code>1 ~ 128</code>。</p>
+            <div class="cmd-meta"><span class="tag">水平 / 垂直</span><span class="tag">1~128</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futihelp">/futihelp <span class="arg">on | off</span> <span class="opt">[to on|off]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">扶梯无障碍提示音（进梯端节奏较快、出梯端节奏较慢）的总开关。</p>
+            <div class="cmd-meta"><span class="tag">开关</span><span class="tag">-f 强制</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futihelploud">/futihelploud <span class="arg">&lt;音量&gt;</span> <span class="opt">[to &lt;音量&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">无障碍提示音的音量，<code>1 ~ 1000</code>。与扶梯运行底噪互不影响。</p>
+            <div class="cmd-meta"><span class="tag">1~1000</span><span class="tag">独立于底噪</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futihelpround">/futihelpround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">无障碍提示音的可闻范围（格），水平 / 垂直各 <code>1 ~ 128</code>。</p>
+            <div class="cmd-meta"><span class="tag">水平 / 垂直</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futihelpspeed in 10">/futihelpspeed <span class="arg">in | out</span> <span class="arg">&lt;Hz&gt;</span> <span class="opt">[to &lt;Hz&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">提示音响铃速率（每秒几次），<code>1 ~ 20</code>。<code>in</code> = 进梯端（默认 10）、<code>out</code> = 出梯端（默认 1）。</p>
+            <div class="cmd-meta"><span class="tag">in / out</span><span class="tag">1~20 Hz</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/futihelpmusic in">/futihelpmusic <span class="arg">in | out</span> <span class="arg">&lt;名字&gt;</span> <span class="opt">[to &lt;名字&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">无障碍提示音用哪段声音。<code>in</code> / <code>out</code> 两头各自独立。</p>
+            <div class="cmd-meta"><span class="tag">futi/help</span><span class="tag">in / out</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 直梯 -->
+      <div class="cmd-group" data-g="直梯">
+        <div class="cmd-group-head">
+          <span class="gi ic i-violet"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18"/></svg></span>
+          <h3>直梯</h3>
+          <span class="gn">4 条</span>
+        </div>
+        <div class="cmd-list">
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/lifthelp on">/lifthelp <span class="arg">on | off</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">直梯开关门提示音的总开关（按维度）。</p>
+            <div class="cmd-meta"><span class="tag">按维度</span><span class="tag">-f 所有维度</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/lifthelp up">/lifthelp <span class="arg">up | down | open | close</span> <span class="opt">[on|off]</span> <span class="opt">[&lt;名字&gt;]</span> <span class="opt">[-f ...]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">直梯四项提示音（上楼 / 下楼 / 开门 / 关门）各自的子开关与默认素材。</p>
+            <div class="cmd-meta"><span class="tag">四项独立</span><span class="tag">lift/up·down·open·close</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/lifthelploud">/lifthelploud <span class="arg">&lt;音量&gt;</span> <span class="opt">[up|down|open|close &lt;音量&gt;]</span> <span class="opt">[-f ...]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">直梯提示音音量，<code>1 ~ 1000</code>。可先设置共用默认值，再单独调整四项。</p>
+            <div class="cmd-meta"><span class="tag">共用 + 四项</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/lifthelpround">/lifthelpround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">直梯提示音的可闻范围（格），三项共用一份，水平 / 垂直各 <code>1 ~ 128</code>。</p>
+            <div class="cmd-meta"><span class="tag">按维度</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 屏蔽门 -->
+      <div class="cmd-group" data-g="屏蔽门">
+        <div class="cmd-group-head">
+          <span class="gi ic i-blue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></span>
+          <h3>屏蔽门 / 站台门</h3>
+          <span class="gn">14 条</span>
+        </div>
+        <div class="cmd-list">
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmusic on">/pbmmusic <span class="arg">on | off</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">屏蔽门开关门提示音的总开关（按维度）。</p>
+            <div class="cmd-meta"><span class="tag">总开关</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmusic open">/pbmmusic <span class="arg">open | close</span> <span class="opt">[on|off]</span> <span class="opt">[&lt;名字&gt;]</span> <span class="opt">[-f ...]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">开门 / 关门两项的子开关与默认素材。内置可选 <code>default</code> / <code>default-c</code> / <code>default-m</code> / <code>default-s</code> / <code>none</code>。</p>
+            <div class="cmd-meta"><span class="tag">pbm/open</span><span class="tag">pbm/close</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmloud">/pbmloud <span class="arg">&lt;音量&gt;</span> <span class="opt">[open|close &lt;音量&gt;]</span> <span class="opt">[-f ...]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">屏蔽门提示音音量（共用默认 + 开门 / 关门单项），<code>1 ~ 1000</code>。</p>
+            <div class="cmd-meta"><span class="tag">1~1000</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmusicloud">/pbmmusicloud <span class="arg">&lt;音量&gt;</span> <span class="opt">[open|close &lt;音量&gt;]</span> <span class="opt">[-f ...]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc"><code>/pbmloud</code> 的别名，读写同一份数据，只是名字与素材指令 <code>/pbmmusic</code> 对称。</p>
+            <div class="cmd-meta"><span class="tag">别名</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmround">/pbmround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">屏蔽门开关门提示音的可闻范围（格），开门 / 关门共用一份。</p>
+            <div class="cmd-meta"><span class="tag">水平 / 垂直</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmusicround">/pbmmusicround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">与 <code>/pbmround</code> 同一份数据的别名。</p>
+            <div class="cmd-meta"><span class="tag">别名</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmclosewait">/pbmclosewait <span class="arg">&lt;秒&gt;</span> <span class="opt">[to &lt;秒&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">关门提示音的强制等待时长（秒，<code>0 ~ 60</code>，默认 5）。只在停站时间不够放完整条关门素材时生效。</p>
+            <div class="cmd-meta"><span class="tag">0~60 秒</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmidium">/pbmmidium <span class="arg">&lt;名字&gt;</span> <span class="opt">[&lt;秒&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">到站播报：列车到站、开门音播放完成后再等待 N 秒播放该段语音。播放过程中不会被中断。</p>
+            <div class="cmd-meta"><span class="tag">pbm/midium</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmidiumloud">/pbmmidiumloud <span class="arg">&lt;音量&gt;</span> <span class="opt">[to &lt;音量&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">到站播报音量，<code>1 ~ 1000</code>。</p>
+            <div class="cmd-meta"><span class="tag">1~1000</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmmidiumround">/pbmmidiumround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">到站播报的可闻范围（格）。</p>
+            <div class="cmd-meta"><span class="tag">水平 / 垂直</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmarrive">/pbmarrive <span class="arg">&lt;名字&gt;</span> <span class="opt">[&lt;秒&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">进站报站：当时刻表中最近一班车距到站还有 |X| 秒时提前播放。播放过程同样不会被中断。</p>
+            <div class="cmd-meta"><span class="tag">pbm/arrive</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmarriveloud">/pbmarriveloud <span class="arg">&lt;音量&gt;</span> <span class="opt">[to &lt;音量&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">进站报站音量，<code>1 ~ 1000</code>。</p>
+            <div class="cmd-meta"><span class="tag">1~1000</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmarriveround">/pbmarriveround <span class="arg">&lt;水平&gt; &lt;垂直&gt;</span> <span class="opt">[to ...]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">进站报站的可闻范围（格）。</p>
+            <div class="cmd-meta"><span class="tag">水平 / 垂直</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/pbmnarrate hongkong">/pbmnarrate <span class="arg">off | shanghai | hongkong</span> <span class="opt">[-f]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">进站广播「讲述人」的播报风格：关闭 / 开启（上海）/ 开启（香港）。是否播报的总开关在客户端 <code>/jsr</code>。</p>
+            <div class="cmd-meta"><span class="tag">文字转语音</span><span class="tag">三种风格</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 闸机 -->
+      <div class="cmd-group" data-g="闸机">
+        <div class="cmd-group-head">
+          <span class="gi ic i-rose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="5" height="14" rx="1.5"/><rect x="16" y="6" width="5" height="14" rx="1.5"/><path d="M10 12h4"/></svg></span>
+          <h3>闸机</h3>
+          <span class="gn">2 条</span>
+        </div>
+        <div class="cmd-list">
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/zhaji in">/zhaji <span class="arg">in | out</span> <span class="arg">&lt;名字&gt;</span> <span class="opt">[to &lt;名字&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">闸机提示音所用的声音。<code>in</code> = 进站闸机，<code>out</code> = 出站闸机，两侧各一份。填写 <code>off</code> 表示该侧不播放。</p>
+            <div class="cmd-meta"><span class="tag">zhaji/in</span><span class="tag">zhaji/out</span><span class="tag">按维度</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/zhajiloud in">/zhajiloud <span class="arg">in | out</span> <span class="arg">&lt;音量&gt;</span> <span class="opt">[to &lt;音量&gt;]</span> <span class="opt">|-f ...</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">闸机提示音音量，<code>1 ~ 1000</code>，进 / 出站两侧各一份。</p>
+            <div class="cmd-meta"><span class="tag">1~1000</span><span class="tag">in / out 独立</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 列车与画面 -->
+      <div class="cmd-group" data-g="列车与画面">
+        <div class="cmd-group-head">
+          <span class="gi ic i-cyan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 12h14"/></svg></span>
+          <h3>列车与画面</h3>
+          <span class="gn">5 条</span>
+        </div>
+        <div class="cmd-list">
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/mtrqx on">/mtrqx <span class="opt">[on | off]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">视角随列车倾斜。<code>on</code> = 画面跟着车体倾斜；<code>off</code> = 与 MTR 原版一致（视角恒水平）。不带参数查看当前状态。</p>
+            <div class="cmd-meta"><span class="tag cyan">客户端本地</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/mtrxr on">/mtrxr <span class="opt">[on | off]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">扶梯阶梯渲染引擎。<code>on</code> = 用 MTR 原版渲染（兼容性最好）；<code>off</code> = 用本模组的优化引擎。</p>
+            <div class="cmd-meta"><span class="tag cyan">持久化保存</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/mtrxr occ on">/mtrxr occ <span class="arg">on | off</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">扶梯遮挡剔除开关（不渲染不可见的部分），默认开启。与上面的引擎模式为两个独立选项。</p>
+            <div class="cmd-meta"><span class="tag cyan">默认 on</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/jsr">/jsr <span class="arg">arrive | midium</span> <span class="opt">[on|off] [&lt;样式&gt;] [word|chat|off]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">讲述人总开关（客户端）。<code>arrive</code> = 进站广播，<code>midium</code> = 站台广播。可指定样式、文字显示位置（屏幕或聊天框）以及播报范围 <code>round</code>。</p>
+            <div class="cmd-meta"><span class="tag cyan">客户端</span><span class="tag cyan">文字转语音</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/jsr define user1 欢迎乘坐">/jsr define <span class="arg">&lt;槽位&gt;</span> <span class="arg">&lt;文字&gt;</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">自定义讲述人词条，写进 <code>user1</code>、<code>user2</code>… 槽位，进站广播与站台广播共用。</p>
+            <div class="cmd-meta"><span class="tag cyan">自定义词</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 总入口 -->
+      <div class="cmd-group" data-g="总入口">
+        <div class="cmd-group-head">
+          <span class="gi ic i-amber"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4z"/><path d="M4 11h16"/></svg></span>
+          <h3>总入口与素材</h3>
+          <span class="gn">7 条</span>
+        </div>
+        <div class="cmd-list">
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM help">/MBM <span class="opt">[help]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">打开「预设选择」界面：包含三个港铁预设，最下方为一个统一音量输入框（按 ESC 退出时自动应用）。</p>
+            <div class="cmd-meta"><span class="tag amber">小写 /mbm 同样可用</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM music in">/MBM music in</div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">一次性将 <code>MBM_Audio</code> 文件夹内的全部 OGG 导入存档音频库，不更改任何绑定或设置。</p>
+            <div class="cmd-meta"><span class="tag amber">批量导入</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM music delete">/MBM music delete</div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">从存档中删除全部已导入音频（引用它们的设施将恢复默认或静音）。<strong>文件夹内的 OGG 文件不会被删除。</strong></p>
+            <div class="cmd-meta"><span class="tag rose">不影响源文件</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM picture">/MBM picture</div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">查看当前地图图片方块用的是哪张图。</p>
+            <div class="cmd-meta"><span class="tag amber">图片方块</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM picture new">/MBM picture new</div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">将 <code>MBM_Picture</code> 文件夹内的图片全部导入存档图片库。</p>
+            <div class="cmd-meta"><span class="tag amber">批量导入</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM picture fold">/MBM picture fold</div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">在本机打开图片导入文件夹 <code>MBM_Picture</code>，便于直接放入图片。</p>
+            <div class="cmd-meta"><span class="tag amber">打开文件夹</span></div>
+          </div>
+
+          <div class="cmd">
+            <div class="cmd-top">
+              <div class="cmd-use" data-copy="/MBM picture delete">/MBM picture <span class="arg">&lt;名字&gt;</span><span class="opt"> | delete [&lt;名字&gt;]</span></div>
+              <button class="copy-btn" aria-label="复制"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+            <p class="cmd-desc">切换图片方块当前显示的图片（填写图片名），或删除图片库中的图片（<code>delete</code> 不带名字表示全部删除）。</p>
+            <div class="cmd-meta"><span class="tag">切换 / 删除</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="no-result" id="noResult">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <p>没有找到匹配的指令，请更换关键词后重试。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 石斧界面 ===================== -->
+<section id="axe" class="soft-bg">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow amber">可视化界面</span>
+      <h2>使用石斧右键打开设置界面</h2>
+      <p>无需记忆指令即可完成设置。手持<strong>石斧</strong>（原版石斧）右键以下方块，即可打开对应的设置界面。</p>
+    </div>
+
+    <div class="axe-grid">
+
+      <article class="axe-card reveal">
+        <span class="axe-target"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3a5 5 0 0 0 4 7l-9 9-4 2 2-4 9-9a5 5 0 0 1-2-5Z"/></svg> 右键 · 扶梯</span>
+        <h4>扶梯设置</h4>
+        <p>打开某一部扶梯的速度与声音界面。</p>
+        <ul class="axe-list">
+          <li>扶梯速度 / 阶梯速度两个输入框</li>
+          <li>「阶梯速度对齐扶梯速度」按钮</li>
+          <li>声音设置…、声音音量</li>
+          <li>提示音（进入）/ 提示音（离开）及其音量</li>
+        </ul>
+      </article>
+
+      <article class="axe-card reveal d1">
+        <span class="axe-target"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3a5 5 0 0 0 4 7l-9 9-4 2 2-4 9-9a5 5 0 0 1-2-5Z"/></svg> 右键 · 直梯楼层轨道</span>
+        <h4>直梯提示音</h4>
+        <p>按「竖井列」配置，同一部直梯的所有楼层共用一份设置。</p>
+        <ul class="axe-list">
+          <li>上楼 / 下楼 / 开门 / 关门 四项</li>
+          <li>每项一个「设置…」按钮 + 音量输入框</li>
+          <li>可从内置与已导入列表里「选用」或「删除」</li>
+        </ul>
+      </article>
+
+      <article class="axe-card reveal d2">
+        <span class="axe-target"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3a5 5 0 0 0 4 7l-9 9-4 2 2-4 9-9a5 5 0 0 1-2-5Z"/></svg> 右键 · 屏蔽门</span>
+        <h4>站台门音效</h4>
+        <p>一扇门的开关门音效、播报与发车时机均在此设置。</p>
+        <ul class="axe-list">
+          <li>开门 / 关门两项的素材与音量</li>
+          <li>「站台广播」「进站广播」页</li>
+          <li>「站台广播(讲述人)」「进站广播(讲述人)」</li>
+          <li>关门后等待 X 秒发车</li>
+        </ul>
+      </article>
+
+      <article class="axe-card reveal d3">
+        <span class="axe-target"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3a5 5 0 0 0 4 7l-9 9-4 2 2-4 9-9a5 5 0 0 1-2-5Z"/></svg> 右键 · 闸机</span>
+        <h4>闸机提示音</h4>
+        <p>右键进站或出站闸机，直接进入对应的一级菜单。</p>
+        <ul class="axe-list">
+          <li>配置的是「这一组」连着的同功能闸机</li>
+          <li>右上角「同步所有」可一起调整</li>
+          <li>素材取自 <code>MBM_Audio/zhaji/in</code> 与 <code>out</code></li>
+        </ul>
+      </article>
+
+      <article class="axe-card reveal d4">
+        <span class="axe-target"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3a5 5 0 0 0 4 7l-9 9-4 2 2-4 9-9a5 5 0 0 1-2-5Z"/></svg> 右键 · 侧线轨道节点</span>
+        <h4>列车音效</h4>
+        <p>右键侧线铁轨的连接处（黄色节点），每条侧线一份设置。</p>
+        <ul class="axe-list">
+          <li>列车运行 / 转弯 / 道岔 / 进站 / 出站 五种</li>
+          <li>每行一个按钮 + 一个音量输入框</li>
+          <li>点进二级页可从列表「选用」素材</li>
+        </ul>
+      </article>
+
+      <article class="axe-card reveal d4">
+        <span class="axe-target"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 界面通用</span>
+        <h4>所有界面共用的规则</h4>
+        <p>界面里没有多余的提示小字，只有标题和必要的标签。</p>
+        <ul class="axe-list">
+          <li>退出界面时统一提示「UI执行成功 / UI执行失败」</li>
+          <li>右上角「同步所有」可把设置铺到同类设施</li>
+          <li>输入框没改动就不会写档，不会产生副作用</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 预设 ===================== -->
+<section id="presets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow violet">一键配置</span>
+      <h2>三套港铁预设</h2>
+      <p>输入 <code>/MBM</code> 打开预设选择界面，点击即可将整套声音方案应用到所有维度。后应用的预设会覆盖先前的设置，可反复切换比较。</p>
+    </div>
+
+    <div class="preset-grid">
+
+      <article class="preset now reveal">
+        <div class="p-ic ic i-blue"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+        <h4>经典港铁预设</h4>
+        <p>最接近港铁原有听感的整套方案：扶梯提示音、直梯四项与屏蔽门音效全部开启，讲述人使用香港风格。</p>
+        <ul class="p-list">
+          <li>扶梯底噪 + 无障碍提示音 开</li>
+          <li>直梯上楼/下楼/开门/关门 全开</li>
+          <li>屏蔽门开门用默认、关门用 <code>default-m</code></li>
+          <li>进站广播讲述人 = 香港风格</li>
+          <li>范围：底噪 10×5、提示音 5×5</li>
+        </ul>
+      </article>
+
+      <article class="preset reveal d1">
+        <div class="p-ic ic i-cyan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+        <h4>简单港铁预设</h4>
+        <p>仅保留必要的声音：扶梯与屏蔽门保留，直梯开关门提示关闭，讲述人关闭。</p>
+        <ul class="p-list">
+          <li>扶梯无障碍提示音 关</li>
+          <li>直梯开门/关门提示 关，上/下楼 开</li>
+          <li>屏蔽门关门用 <code>default-s</code>（短）</li>
+          <li>讲述人 = 关闭</li>
+        </ul>
+      </article>
+
+      <article class="preset reveal d2">
+        <div class="p-ic ic i-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div>
+        <h4>空白预设</h4>
+        <p>全部关闭：所有提示音、所有子开关与讲述人。适合需要从零逐项配置的用户。</p>
+        <ul class="p-list">
+          <li>扶梯底噪与提示音 关</li>
+          <li>直梯四项提示音 关</li>
+          <li>屏蔽门开/关门提示 关</li>
+          <li>讲述人 = 关闭</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 下载 ===================== -->
+<section id="download">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>下载 mzycBetterMTR</h2>
+      <p>需要 Fabric Loader ≥ 0.15.0 与 MTR（建议使用 MTR 4）。下载后将文件放入 <code>mods</code> 文件夹即可，支持 MTR 3 与 MTR 4。</p>
+      <div class="cta-actions">
+        <a class="btn btn-hollow" href="https://github.com/mzycAB/mzycBetterMTR" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub 项目主页
+        </a>
+        <a class="btn btn-solid" href="https://www.curseforge.com/minecraft/mc-mods/mzycbettermtr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.3 6.5 3.2L12 10.8 5.5 7.5 12 4.3ZM5 9.3l6 3v6.4l-6-3V9.3Zm8 9.4v-6.4l6-3v6.4l-6 3Z"/></svg>
+          CurseForge 下载
+        </a>
+      </div>
+      <p class="cta-warn">
+        <span class="row">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          音频导入目录：<span class="k">&lt;存档目录&gt;/MBM_Audio</span>
+        </span>
+        <span class="row">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          地图图片目录：<span class="k">&lt;存档目录&gt;/MBM_Picture</span>
+        </span>
+        <span class="row">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          模组补丁目录：<span class="k">&lt;存档目录&gt;/MBM_Repair</span>
+        </span>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/icon.png" alt="mzycBetterMTR">
+      <span>mzycBetterMTR</span>
+    </div>
+    <div class="foot-meta">by mzycAB · Fabric &amp; Forge · 本页基于模组源码整理</div>
+    <div class="foot-links">
+      <a href="index.html">其他项目</a>
+      <a href="https://github.com/mzycAB/mzycBetterMTR" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/mzycbettermtr" target="_blank" rel="noopener">CurseForge</a>
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
