@@ -1195,7 +1195,7 @@ a.cm-pill:hover { color: #fff; text-decoration: none; }
   .cm-grid.three { grid-template-columns: 1fr; }
 }
 
-/* 顶栏 Modrinth 按钮：保持全站「蓝 + 中性」两色体系，白底描边与 GitHub 同款 */
-.btn-dl.modrinth { background: #fff; color: var(--ink); border-color: var(--line); }
-.btn-dl.modrinth:hover { background: var(--bg-soft); color: var(--ink); border-color: var(--muted); }
+/* 顶栏 Modrinth 按钮：与 CurseForge 同款蓝底白字 */
+.btn-dl.modrinth { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-dl.modrinth:hover { background: var(--blue-d); border-color: var(--blue-d); color: #fff; }
 
